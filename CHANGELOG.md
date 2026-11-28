@@ -5,6 +5,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 Deutsch: [CHANGELOG.de.md](CHANGELOG.de.md) · Italiano: [CHANGELOG.it.md](CHANGELOG.it.md) ·
 Français : [CHANGELOG.fr.md](CHANGELOG.fr.md) · Español: [CHANGELOG.es.md](CHANGELOG.es.md)
 
+## [2.16.0] - 2026-11-28
+
+### Added
+- Prices widget: ETFs and funds can be entered by ISIN (e.g. IE00B4L5Y983). NoFences looks up a listing on Yahoo
+  Finance and shows it next to the ISIN; ISINs Yahoo doesn't know are listed as "not found".
+
 ## [2.15.0] - 2026-10-31
 
 ### Added

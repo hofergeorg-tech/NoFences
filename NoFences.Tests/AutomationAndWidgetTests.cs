@@ -208,6 +208,27 @@ namespace NoFences.Tests
             Assert.Equal(3, q.Day.Count);
         }
 
+        [Theory]
+        [InlineData("IE00B4L5Y983", true)]   // iShares Core MSCI World
+        [InlineData("DE0009848119", true)]   // DWS Top Dividende
+        [InlineData("US0378331005", true)]   // Apple
+        [InlineData("AT0000A0E9W5", true)]
+        [InlineData("IE00B4L5Y984", false)]  // wrong check digit
+        [InlineData("AAPL", false)]
+        [InlineData("BTC-EUR", false)]
+        [InlineData("^GDAXI", false)]
+        [InlineData("A0RPWH", false)]
+        public void Isin_Recognized(string s, bool expected) => Assert.Equal(expected, TickerWidget.IsIsin(s));
+
+        [Fact]
+        public void YahooSearch_FirstSymbol()
+        {
+            Assert.Equal("HJUA.F", TickerWidget.ParseSearch("""
+                {"explains":[],"count":1,"quotes":[{"exchange":"FRA","shortname":"DWS TOP DIVIDENDE","quoteType":"MUTUALFUND","symbol":"HJUA.F","isYahooFinance":true}],"news":[]}
+                """));
+            Assert.Null(TickerWidget.ParseSearch("""{"count":0,"quotes":[],"news":[]}"""));
+        }
+
         [Fact]
         public void FocusPhases_LongBreakAfterFourRounds()
         {

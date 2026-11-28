@@ -155,7 +155,9 @@ Tray or fence menu → **New widget**. Widgets with a list scroll with the mouse
 - **News**: headlines from RSS or Atom feeds (ready-made buttons for Tagesschau, ORF, heise, BBC and more); click
   opens the article.
 - **Prices**: stocks, indices and crypto with the change since yesterday and a chart of the day, using Yahoo Finance
-  symbols such as `AAPL`, `^GDAXI` (DAX), `^ATX`, `BTC-EUR`. Updated every five minutes; for information only.
+  symbols such as `AAPL`, `^GDAXI` (DAX), `^ATX`, `BTC-EUR`. ETFs and funds also work by ISIN (e.g. `IE00B4L5Y983`);
+  NoFences looks up a listing and shows it next to the ISIN. For a specific exchange enter the Yahoo symbol (e.g.
+  `EUNL.DE`). Anything Yahoo doesn't know is listed as "not found". Updated every five minutes; for information only.
 - **Screen time**: which programs you used how long today or in the last 7 days (click "today ⇄" to switch).
   Recorded only while the widget exists and you're at the PC; stays on this PC.
 - **Sound**: volume of the current playback device (click the bar or use the mouse wheel), mute for speakers and

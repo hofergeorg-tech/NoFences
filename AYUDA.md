@@ -163,7 +163,10 @@ Menú de la bandeja o de una valla → **Nuevo widget**. Los widgets con listas 
   rondas (o 50/10, 15/3). Un sonido y una notificación marcan cada cambio.
 - **Noticias**: titulares de fuentes RSS o Atom (botones listos para El País, BBC, heise y otros); un clic abre el artículo.
 - **Cotizaciones**: acciones, índices y criptomonedas con la variación desde ayer y un gráfico del día, con símbolos de
-  Yahoo Finance como `AAPL`, `^IBEX`, `^GDAXI`, `BTC-EUR`. Se actualizan cada cinco minutos; solo a título informativo.
+  Yahoo Finance como `AAPL`, `^IBEX`, `^GDAXI`, `BTC-EUR`. Los ETF y fondos también funcionan con el código ISIN
+  (p. ej. `IE00B4L5Y983`): NoFences busca una bolsa y la muestra junto al ISIN. Para una bolsa concreta escribe el
+  símbolo de Yahoo (p. ej. `EUNL.DE`). Lo que Yahoo no conoce aparece como «no encontrado». Se actualizan cada cinco
+  minutos; solo a título informativo.
 - **Tiempo de pantalla**: qué programas usaste y cuánto tiempo hoy o en los últimos 7 días (clic en «hoy ⇄» para
   cambiar). Solo se registra mientras existe el widget y estás en el PC; se queda en este PC.
 - **Sonido**: volumen del dispositivo de reproducción actual (clic en la barra o rueda del ratón), silenciar altavoces y

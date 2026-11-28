@@ -4,6 +4,12 @@ Alle wichtigen Änderungen an diesem Fork.
 English: [CHANGELOG.md](CHANGELOG.md) · Italiano: [CHANGELOG.it.md](CHANGELOG.it.md) ·
 Français : [CHANGELOG.fr.md](CHANGELOG.fr.md) · Español: [CHANGELOG.es.md](CHANGELOG.es.md)
 
+## [2.16.0] - 2026-11-28
+
+### Neu
+- Kurse-Widget: ETFs und Fonds lassen sich per ISIN eintragen (z. B. IE00B4L5Y983). NoFences sucht dazu einen
+  Börsenplatz bei Yahoo Finance und zeigt ihn neben der ISIN; ISINs, die Yahoo nicht kennt, stehen als „nicht gefunden“ da.
+
 ## [2.15.0] - 2026-10-31
 
 ### Neu

@@ -165,7 +165,10 @@ Tray- oder Fence-Menü → **Neues Widget**. Widgets mit Listen scrollen mit dem
 - **News**: Schlagzeilen aus RSS- oder Atom-Feeds (fertige Knöpfe für Tagesschau, ORF, heise, BBC und mehr); Klick
   öffnet den Artikel.
 - **Kurse**: Aktien, Indizes und Krypto mit der Veränderung seit gestern und einem Tagesverlauf, mit Symbolen wie bei
-  Yahoo Finance: `AAPL`, `^GDAXI` (DAX), `^ATX`, `BTC-EUR`. Alle fünf Minuten aktualisiert; nur zur Information.
+  Yahoo Finance: `AAPL`, `^GDAXI` (DAX), `^ATX`, `BTC-EUR`. ETFs und Fonds gehen auch über die ISIN (z. B.
+  `IE00B4L5Y983`); NoFences sucht dazu einen Börsenplatz und zeigt ihn neben der ISIN. Für einen bestimmten Börsenplatz
+  das Yahoo-Symbol eintragen (z. B. `EUNL.DE`). Was Yahoo nicht kennt, steht unten als „nicht gefunden“. Alle fünf
+  Minuten aktualisiert; nur zur Information.
 - **Bildschirmzeit**: welche Programme du heute oder in den letzten 7 Tagen wie lange benutzt hast (Klick auf
   „heute ⇄“ wechselt). Aufgezeichnet nur, solange das Widget existiert und du am PC bist; bleibt auf diesem PC.
 - **Sound**: Lautstärke des aktuellen Wiedergabegeräts (Balken anklicken oder Mausrad), Stummschalten für Lautsprecher

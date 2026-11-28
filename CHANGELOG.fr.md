@@ -4,6 +4,12 @@ Toutes les modifications importantes de ce fork.
 English: [CHANGELOG.md](CHANGELOG.md) · Deutsch: [CHANGELOG.de.md](CHANGELOG.de.md) ·
 Italiano: [CHANGELOG.it.md](CHANGELOG.it.md) · Español: [CHANGELOG.es.md](CHANGELOG.es.md)
 
+## [2.16.0] - 2026-11-28
+
+### Nouveautés
+- Widget Cours : les ETF et fonds peuvent être saisis par code ISIN (ex. IE00B4L5Y983). NoFences cherche une place de
+  cotation sur Yahoo Finance et l'affiche à côté de l'ISIN ; les ISIN inconnus de Yahoo sont indiqués « introuvable ».
+
 ## [2.15.0] - 2026-10-31
 
 ### Nouveautés

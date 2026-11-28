@@ -160,7 +160,10 @@ Menu della barra o del recinto → **Nuovo widget**. I widget con un elenco scor
   (oppure 50/10, 15/3). Un suono e una notifica segnalano ogni cambio.
 - **Notizie**: titoli da feed RSS o Atom (pulsanti pronti per ANSA, Tagesschau, BBC e altri); un clic apre l'articolo.
 - **Quotazioni**: azioni, indici e cripto con la variazione da ieri e il grafico della giornata, con i simboli di Yahoo
-  Finance come `AAPL`, `FTSEMIB.MI`, `^GDAXI`, `BTC-EUR`. Aggiornate ogni cinque minuti; solo a scopo informativo.
+  Finance come `AAPL`, `FTSEMIB.MI`, `^GDAXI`, `BTC-EUR`. ETF e fondi funzionano anche con il codice ISIN (es.
+  `IE00B4L5Y983`): NoFences cerca una borsa e la mostra accanto all'ISIN. Per una borsa precisa inserisci il simbolo
+  Yahoo (es. `EUNL.DE`). Ciò che Yahoo non conosce compare come "non trovato". Aggiornate ogni cinque minuti; solo a
+  scopo informativo.
 - **Tempo di utilizzo**: quali programmi hai usato e per quanto oggi o negli ultimi 7 giorni (clic su "oggi ⇄" per
   cambiare). Registrato solo finché il widget esiste e sei al PC; resta su questo PC.
 - **Audio**: volume del dispositivo di riproduzione attuale (clic sulla barra o rotellina), muto per altoparlanti e

@@ -172,7 +172,10 @@ Menu de la zone de notification ou d'une barrière → **Nouveau widget**. Les w
   quatre tours (ou 50/10, 15/3). Un son et une notification marquent chaque changement.
 - **Actualités** : titres de flux RSS ou Atom (boutons prêts pour Le Monde, BBC, heise et d'autres) ; un clic ouvre l'article.
 - **Cours** : actions, indices et cryptos avec la variation depuis la veille et un graphique de la journée, avec les
-  symboles de Yahoo Finance comme `AAPL`, `^FCHI` (CAC 40), `^GDAXI`, `BTC-EUR`. Mis à jour toutes les cinq minutes ;
+  symboles de Yahoo Finance comme `AAPL`, `^FCHI` (CAC 40), `^GDAXI`, `BTC-EUR`. Les ETF et fonds marchent aussi avec
+  le code ISIN (ex. `IE00B4L5Y983`) : NoFences cherche une place de cotation et l'affiche à côté de l'ISIN. Pour une
+  place précise, saisis le symbole Yahoo (ex. `EUNL.DE`). Ce que Yahoo ne connaît pas est indiqué « introuvable ».
+  Mis à jour toutes les cinq minutes ;
   à titre indicatif seulement.
 - **Temps d'écran** : quels programmes vous avez utilisés et combien de temps aujourd'hui ou sur les 7 derniers jours
   (cliquez sur « aujourd'hui ⇄ » pour changer). Enregistré seulement tant que le widget existe et que vous êtes au PC ;

@@ -970,6 +970,7 @@ namespace NoFences.Util
         public static string TickerFailed => L("TickerFailed");
         public static string TickerSet =>L("TickerSet");
         public static string TickerPrompt => L("TickerPrompt");
+        public static string TickerNotFound(string isins) => L("TickerNotFound", isins);
 
         #endregion
 

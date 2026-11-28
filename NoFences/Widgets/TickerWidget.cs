@@ -18,6 +18,7 @@ namespace NoFences.Widgets
         private readonly Func<string?> getOption;
         private readonly Action<string?> setOption;
         private List<Quote> quotes = new();
+        private List<string> missing = new();
         private string? loadedFor;
         private DateTime nextFetch;
         private bool fetching, failed;
@@ -61,12 +62,26 @@ namespace NoFences.Widgets
             try
             {
                 var symbols = Symbols(option);
+                var notFound = new List<string>();
                 var tasks = symbols.Select(async s =>
                 {
                     try
                     {
-                        var json = await Web.Http.GetStringAsync($"https://query1.finance.yahoo.com/v8/finance/chart/{Uri.EscapeDataString(s)}?range=1d&interval=15m");
-                        return ParseChart(json, s);
+                        var yahoo = s;
+                        if (IsIsin(s))
+                        {
+                            yahoo = await ResolveIsinAsync(s);
+                            if (yahoo == null)
+                            {
+                                lock (notFound)
+                                    notFound.Add(s);
+                                return null;
+                            }
+                        }
+                        var json = await Web.Http.GetStringAsync($"https://query1.finance.yahoo.com/v8/finance/chart/{Uri.EscapeDataString(yahoo)}?range=1d&interval=15m");
+                        var quote = ParseChart(json, s);
+                        // Show the ISIN together with the listing it was resolved to (the currency depends on it)
+                        return quote != null && yahoo != s ? quote with { Symbol = $"{s} · {yahoo}" } : quote;
                     }
                     catch (Exception e)
                     {
@@ -74,11 +89,13 @@ namespace NoFences.Widgets
                         return null;
                     }
                 }).ToList();
-                var results = (await Task.WhenAll(tasks)).OfType<Quote>().ToList();
+                var all = await Task.WhenAll(tasks);
+                var results = all.OfType<Quote>().ToList();
                 // A failed update keeps the prices that are already there
                 if (results.Count > 0 || option != loadedFor)
                     quotes = results;
-                failed = results.Count == 0 && symbols.Count > 0;
+                missing = symbols.Where(notFound.Contains).ToList();
+                failed = results.Count == 0 && symbols.Count > missing.Count;
                 loadedFor = option;
                 nextFetch = DateTime.UtcNow + (failed ? TimeSpan.FromSeconds(30) : UpdateEvery);
                 RequestRedraw();
@@ -87,6 +104,56 @@ namespace NoFences.Widgets
             {
                 fetching = false;
             }
+        }
+
+        /// <summary>An ISIN: two letters for the country, nine letters/digits and a check digit (Luhn over the letters as numbers).</summary>
+        public static bool IsIsin(string s)
+        {
+            if (s.Length != 12 || !char.IsAsciiLetterUpper(s[0]) || !char.IsAsciiLetterUpper(s[1]) || !char.IsAsciiDigit(s[11])
+                || !s.All(char.IsAsciiLetterOrDigit) || s.Any(char.IsAsciiLetterLower))
+                return false;
+            var digits = string.Concat(s.Select(ch => char.IsAsciiDigit(ch) ? ch.ToString() : (ch - 'A' + 10).ToString()));
+            var sum = 0;
+            for (var i = 0; i < digits.Length; i++)
+            {
+                var d = digits[digits.Length - 1 - i] - '0';
+                if (i % 2 == 1)
+                {
+                    d *= 2;
+                    if (d > 9)
+                        d -= 9;
+                }
+                sum += d;
+            }
+            return sum % 10 == 0;
+        }
+
+        // ISIN → Yahoo symbol; found symbols are kept for the session, unknown ISINs are asked again after an hour
+        private static readonly Dictionary<string, (string? Symbol, DateTime Until)> isinCache = new();
+
+        private static async Task<string?> ResolveIsinAsync(string isin)
+        {
+            lock (isinCache)
+                if (isinCache.TryGetValue(isin, out var hit) && DateTime.UtcNow < hit.Until)
+                    return hit.Symbol;
+            var json = await Web.Http.GetStringAsync($"https://query2.finance.yahoo.com/v1/finance/search?q={Uri.EscapeDataString(isin)}&quotesCount=5&newsCount=0");
+            var symbol = ParseSearch(json);
+            lock (isinCache)
+                isinCache[isin] = (symbol, symbol != null ? DateTime.MaxValue : DateTime.UtcNow.AddHours(1));
+            return symbol;
+        }
+
+        /// <summary>The first tradable result of a Yahoo Finance search (stock, ETF, fund …).</summary>
+        public static string? ParseSearch(string json)
+        {
+            using var doc = JsonDocument.Parse(json);
+            if (!doc.RootElement.TryGetProperty("quotes", out var list) || list.ValueKind != JsonValueKind.Array)
+                return null;
+            foreach (var q in list.EnumerateArray())
+                if (q.TryGetProperty("symbol", out var s) && s.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(s.GetString())
+                    && (!q.TryGetProperty("isYahooFinance", out var y) || y.ValueKind != JsonValueKind.False))
+                    return s.GetString();
+            return null;
         }
 
         public static Quote? ParseChart(string json, string symbol)
@@ -127,9 +194,12 @@ namespace NoFences.Widgets
         public override void Draw(WidgetCanvas c)
         {
             var line = c.Label.GetHeight(c.G) + c.Px(2);
+            var missingText = missing.Count > 0 ? Strings.TickerNotFound(string.Join(", ", missing)) : null;
             if (quotes.Count == 0)
             {
-                if (failed)
+                if (missingText != null && !failed)
+                    c.TextWrapped(missingText, c.Area.X, c.Area.Y, c.Area.Width, c.Label, 4);
+                else if (failed)
                     c.TextWrapped(Strings.TickerFailed, c.Area.X, c.Area.Y, c.Area.Width, c.Label, 3);
                 else
                     c.Text(Strings.WeatherLoading, new RectangleF(c.Area.X, c.Area.Y, c.Area.Width, line));
@@ -161,6 +231,8 @@ namespace NoFences.Widgets
                 using var pen = new Pen(Color.FromArgb(40, c.Theme.HintColor));
                 c.G.DrawLine(pen, c.Area.X, y - c.Px(4), c.Area.Right, y - c.Px(4));
             }
+            if (missingText != null && y + smallLine <= c.Area.Bottom + c.Px(4))
+                c.TextWrapped(missingText, c.Area.X, y, c.Area.Width, small, 2);
         }
 
         private static void DrawSpark(WidgetCanvas c, RectangleF rect, IReadOnlyList<double> values, Color color)
