@@ -5,6 +5,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 Deutsch: [CHANGELOG.de.md](CHANGELOG.de.md) · Italiano: [CHANGELOG.it.md](CHANGELOG.it.md) ·
 Français : [CHANGELOG.fr.md](CHANGELOG.fr.md) · Español: [CHANGELOG.es.md](CHANGELOG.es.md)
 
+## [2.16.1] - 2026-12-14
+
+### Security
+- Built with the .NET 10.0.16 runtime (December 2026 security updates). 2.16.0 still bundled 10.0.15. Among the fixes that matter for NoFences: CVE-2026-133293 (asynchronous socket operations on Windows, used by every widget that goes online) and CVE-2026-136570 / CVE-2026-128145 (System.Text.Json). No NoFences code changed.
+
 ## [2.16.0] - 2026-11-28
 
 ### Added

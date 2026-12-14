@@ -4,6 +4,11 @@ Alle wichtigen Änderungen an diesem Fork.
 English: [CHANGELOG.md](CHANGELOG.md) · Italiano: [CHANGELOG.it.md](CHANGELOG.it.md) ·
 Français : [CHANGELOG.fr.md](CHANGELOG.fr.md) · Español: [CHANGELOG.es.md](CHANGELOG.es.md)
 
+## [2.16.1] - 2026-12-14
+
+### Sicherheit
+- Mit der .NET-Laufzeit 10.0.16 gebaut (Sicherheitsupdates Dezember 2026). 2.16.0 enthielt noch 10.0.15. Für NoFences relevant sind vor allem CVE-2026-133293 (asynchrone Socket-Operationen unter Windows, die jedes Widget mit Internetzugriff nutzt) und CVE-2026-136570 / CVE-2026-128145 (System.Text.Json). Am Code von NoFences hat sich nichts geändert.
+
 ## [2.16.0] - 2026-11-28
 
 ### Neu
